@@ -1,0 +1,66 @@
+@import 'tailwindcss';
+
+/* Dark is the default theme (matches the wireframes); toggle adds/removes `.light` on <html>. */
+@custom-variant light (&:where(.light, .light *));
+
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, 'Segoe UI', Roboto, sans-serif;
+  --color-bg: #161616;
+  --color-surface: #1f1f1f;
+  --color-surface-2: #262626;
+  --color-line: #393939;
+  --color-text: #f4f4f4;
+  --color-muted: #a8a8a8;
+  --color-brand: #0f62fe;
+  --color-brand-hover: #0353e9;
+  --color-link: #78a9ff;
+  --color-danger: #fa4d56;
+  --color-ok: #42be65;
+  --color-gold: #f1c21b;
+}
+
+/* Light theme overrides the same tokens, so every component adapts without per-class variants. */
+html.light {
+  --color-bg: #f4f4f4;
+  --color-surface: #ffffff;
+  --color-surface-2: #e8e8e8;
+  --color-line: #c6c6c6;
+  --color-text: #161616;
+  --color-muted: #525252;
+  --color-brand: #0f62fe;
+  --color-brand-hover: #0353e9;
+  --color-link: #0043ce;
+  --color-danger: #da1e28;
+  --color-ok: #198038;
+  --color-gold: #8e6a00;
+}
+
+html { color-scheme: dark; }
+html.light { color-scheme: light; }
+
+body {
+  margin: 0;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-link);
+  outline-offset: 2px;
+}
+
+@utility btn {
+  @apply inline-flex cursor-pointer items-center justify-center gap-2 px-4 py-2 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+@layer components {
+  .btn-primary { @apply btn bg-brand text-white hover:bg-brand-hover; }
+  .btn-secondary { @apply btn bg-surface-2 text-text hover:bg-line; }
+  .btn-danger { @apply btn border border-danger text-danger hover:bg-danger hover:text-white; }
+  .field {
+    @apply w-full border border-transparent border-b-line bg-surface-2 px-3 py-2 text-sm text-text placeholder:text-muted focus:border-b-brand;
+  }
+  .label { @apply mb-1 block text-xs text-muted; }
+  .card { @apply bg-surface; }
+}

@@ -1,0 +1,47 @@
+name: bookworm
+
+services:
+  db:
+    image: registry.redhat.io/rhel9/postgresql-16:latest
+    environment:
+      POSTGRESQL_USER: bookworm
+      POSTGRESQL_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRESQL_DATABASE: bookworm
+    volumes:
+      - pgdata:/var/lib/pgsql/data
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bookworm -d bookworm"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    # No published port: only the app container can reach the database.
+
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      # POSTGRES_PASSWORD must be URL-safe (letters and digits) because it is embedded in this URL
+      DATABASE_URL: postgresql://bookworm:${POSTGRES_PASSWORD}@db:5432/bookworm
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET (32+ chars) in .env}
+      HOST: auto            # container's own IP, never 0.0.0.0
+      PORT: "4000"
+      SEED_ON_START: "true"
+      DEMO_USER_PASSWORD: ${DEMO_USER_PASSWORD:-}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      CORS_ORIGIN: http://localhost:4000
+    ports:
+      - "127.0.0.1:4000:4000"   # reachable from this machine only
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  pgdata:

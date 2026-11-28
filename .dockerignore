@@ -1,0 +1,13 @@
+node_modules
+**/node_modules
+dist
+coverage
+.git
+.bob
+.env
+.env.*
+!.env.example
+*.log
+backend/tests
+frontend/src/**/*.test.*
+docs
