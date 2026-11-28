@@ -1,0 +1,22 @@
+# dependencies
+node_modules/
+
+# secrets / local config
+.env
+.env.*
+!.env.example
+
+# build output
+dist/
+build/
+coverage/
+
+# logs and OS files
+*.log
+.DS_Store
+Thumbs.db
+
+# editor / tooling
+.vscode/
+.idea/
+.bob/
